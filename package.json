@@ -1,0 +1,13 @@
+{
+  "name": "moemen-tayssir-wedding-invitation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static wedding invitation served by a small Node.js server for Hostinger.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
