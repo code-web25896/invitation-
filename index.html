@@ -231,12 +231,24 @@
 
   const weddingAudio = document.getElementById('weddingAudio');
   weddingAudio.volume = 0.28;
-  // Start automatically when permitted; if the browser blocks audio, retry on the visitor's first interaction.
-  const startWeddingMusic = () => weddingAudio.play().catch(() => {});
+  // Try autoplay, then keep retrying silently until a browser-permitted gesture starts playback.
+  const musicGestures = ['pointerdown', 'touchstart', 'click', 'keydown'];
+  let musicStartPending = false;
+  function removeMusicGestureListeners() {
+    musicGestures.forEach(eventName => document.removeEventListener(eventName, startWeddingMusic));
+  }
+  function startWeddingMusic() {
+    if (!weddingAudio.paused || musicStartPending) return;
+    musicStartPending = true;
+    weddingAudio.play().then(() => {
+      musicStartPending = false;
+      removeMusicGestureListeners();
+    }).catch(() => {
+      musicStartPending = false;
+    });
+  }
   startWeddingMusic();
-  ['pointerdown', 'keydown'].forEach(eventName => {
-    document.addEventListener(eventName, startWeddingMusic, { once: true, passive: true });
-  });
+  musicGestures.forEach(eventName => document.addEventListener(eventName, startWeddingMusic, { passive: true }));
 </script>
 </body>
 </html>
